@@ -3,16 +3,9 @@
 Every Old School RuneScape pet, with all of its skins, as an animated 3D model in the browser: turn it, zoom in, step
 through its animations frame by frame and copy the address to share what is on screen.
 
-## Run it locally
+**Open it here: <https://madcloudosrs.github.io/osrs-pet-viewer/>**
 
-The site in `docs/` is static and has no dependencies, but a browser only loads it from a web server:
-
-```sh
-python3 -m http.server --directory docs
-```
-
-Then open <http://localhost:8000>. It needs a browser with WebGL and `DecompressionStream`: Chrome 108, Firefox 113,
-Safari 16.4 or newer.
+It needs a browser with WebGL and `DecompressionStream`: Chrome 108, Firefox 113, Safari 16.4 or newer.
 
 ## Update it after a game update
 
