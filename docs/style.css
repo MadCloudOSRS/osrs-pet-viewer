@@ -1,0 +1,284 @@
+:root {
+  color-scheme: dark;
+  --panel: #494034;
+  --dark: #2e2b23;
+  --edge: #736559;
+  --deep: #1d1a14;
+  --orange: #ff981f;
+  --yellow: #ffff00;
+  --text: #d8ccb4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template: auto 1fr auto / 260px 1fr;
+  gap: 6px;
+  padding: 6px;
+  background: var(--deep);
+  color: var(--text);
+  font: 13px/1.4 Verdana, Geneva, sans-serif;
+  text-shadow: 1px 1px #000;
+}
+
+header, nav, main {
+  background: var(--panel);
+  border: 2px solid var(--dark);
+  outline: 1px solid var(--edge);
+  outline-offset: -3px;
+}
+
+header {
+  grid-column: 1 / -1;
+  padding: 9px 14px;
+}
+
+h1, h2 {
+  margin: 0;
+  color: var(--orange);
+  font-size: 16px;
+}
+
+footer {
+  grid-column: 1 / -1;
+  padding: 0 4px;
+  color: #b3a588;
+  font-size: 11px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px;
+  gap: 8px;
+}
+
+input {
+  font: inherit;
+  color: var(--yellow);
+  background: var(--deep);
+  border: 1px solid var(--edge);
+  padding: 7px 9px;
+  width: 100%;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  text-shadow: inherit;
+  background: var(--dark);
+  border: 1px solid var(--edge);
+  cursor: pointer;
+}
+
+button:hover {
+  color: #fff;
+}
+
+button[aria-pressed=true] {
+  color: var(--yellow);
+  border-color: var(--orange);
+  background: #5d5344;
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 1px;
+}
+
+#list {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+#list button {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border-color: transparent;
+  padding: 2px 8px 2px 2px;
+}
+
+#list button:nth-child(even) {
+  background: #0002;
+}
+
+#list button[aria-pressed=true] {
+  background: #6f675e;
+}
+
+#list canvas {
+  width: 44px;
+  height: 44px;
+}
+
+small {
+  color: #b3a588;
+  font-size: 11px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+}
+
+#stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 60%, #6d6251, #29251d 75%);
+}
+
+#gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#gl:active {
+  cursor: grabbing;
+}
+
+#title {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  pointer-events: none;
+}
+
+#controls {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  gap: 4px;
+}
+
+#controls button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+}
+
+#player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 0;
+}
+
+#player button, #anims button, #wiki {
+  padding: 7px 14px;
+}
+
+#frame {
+  min-width: 110px;
+}
+
+#anims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+}
+
+#anims select {
+  font: inherit;
+  color: var(--text);
+  background: var(--dark);
+  border: 1px solid var(--edge);
+  padding: 6px 8px;
+  max-width: 100%;
+}
+
+#anims select.on {
+  color: var(--yellow);
+  border-color: var(--orange);
+}
+
+#wiki {
+  margin-left: auto;
+}
+
+#wiki {
+  color: var(--text);
+  background: var(--dark);
+  border: 1px solid var(--edge);
+  text-decoration: none;
+}
+
+#wiki:hover {
+  color: #fff;
+}
+
+#skins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 8px 8px;
+  max-height: 236px;
+  overflow-y: auto;
+}
+
+#skins:empty {
+  display: none;
+}
+
+#skins button {
+  width: 118px;
+  padding: 4px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#skins canvas {
+  width: 72px;
+  height: 72px;
+}
+
+@media (max-width: 700px) {
+  body {
+    height: auto;
+    grid-template: auto 34dvh auto auto / 1fr;
+  }
+  #stage {
+    flex: none;
+    height: 45dvh;
+  }
+  #skins {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  #skins button {
+    flex-shrink: 0;
+  }
+  #controls {
+    top: auto;
+    bottom: 10px;
+  }
+}
